@@ -11,7 +11,6 @@
 
 ## Tecnologias Usadas:
 
-- Pycharm
   - Python 3.13
   - Pandas
   - Matplotlib
@@ -25,12 +24,14 @@
 Clone o repositório:
 
 ```bash
-git clone https://github.com/seuusuario/seu-projeto.git
+git clone https://github.com/alvsantosdev/SF-Rank-Master-Analyzis.git
+
+cd SF-Rank-Master-Analyzis
 ```
 
 Instalação do Python 3.13:
 
-Windows: acesse Python Downloads e baixe o instalador da versão 3.13. Durante a instalação, marque a opção "Add Python to PATH".
+Windows: acesse https://www.python.org/downloads e baixe o instalador da versão 3.13. Durante a instalação, marque a opção "Add Python to PATH".
 
 Linux: utilize o gerenciador de pacotes da sua distribuição ou instale pelo site oficial do Python.
 
@@ -38,9 +39,24 @@ Linux: utilize o gerenciador de pacotes da sua distribuição ou instale pelo si
 
 Crie um ambiente virtual usando a versão 3.13:
 
+
+Linux/MacOs
+
 ```bash
 python3.13 -m venv .venv
 ```
+
+
+Windows:
+```bash
+py -3.13 -m venv .venv
+```
+Ou:
+
+```bash
+python3.13 -m venv .venv
+```
+
 
 Ative o ambiente virtual:
 
@@ -80,16 +96,14 @@ data/
 ├── raw/
 └── Processed/
 
-Coloque os arquivos CSV originais na pasta `raw/`.
-
-Coloque o banco SQLite `sf.db` na pasta `Processed/`.
+Coloque os arquivo CSV originai "sf6_matches_04_27.csv" na pasta `raw/`.
 
 O banco pode ser obtido por meio da execução do arquivo `data_cleaning.py`, conforme as instruções abaixo.
 
 No terminal faça:
 
 ```bash
-python data_cleaning.py
+python src/data_cleaning.py
 ```
 
 
