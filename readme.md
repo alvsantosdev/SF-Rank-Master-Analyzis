@@ -10,14 +10,14 @@
     e conclusões.
 
 ## Tecnologias Usadas:
- 
+
 - Pycharm
-  - Python 3.14
+  - Python 3.13
   - Pandas
   - Matplotlib
   - SQlite
   - Git
-  - Github 
+  - Github
 
 
 ## Installation
@@ -28,10 +28,18 @@ Clone o repositório:
 git clone https://github.com/seuusuario/seu-projeto.git
 ```
 
-Crie um ambiente virtual:
+Instalação do Python 3.13:
+
+Windows: acesse Python Downloads e baixe o instalador da versão 3.13. Durante a instalação, marque a opção "Add Python to PATH".
+
+Linux: utilize o gerenciador de pacotes da sua distribuição ou instale pelo site oficial do Python.
+
+
+
+Crie um ambiente virtual usando a versão 3.13:
 
 ```bash
-python -m venv .venv
+python3.13 -m venv .venv
 ```
 
 Ative o ambiente virtual:
@@ -51,7 +59,8 @@ Windows
 Instale as depedências:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ## Dataset:
@@ -61,6 +70,27 @@ pip install -r requirements.txt
     de tendências e reduzir o impacto de casos isolados.
 
     link: https://www.kaggle.com/datasets/kenssfdata/sf6-masters-matches
+
+
+  ## Configuração dos dados
+
+Após baixar o dataset, crie a seguinte estrutura:
+
+data/
+├── raw/
+└── Processed/
+
+Coloque os arquivos CSV originais na pasta `raw/`.
+
+Coloque o banco SQLite `sf.db` na pasta `Processed/`.
+
+O banco pode ser obtido por meio da execução do arquivo `data_cleaning.py`, conforme as instruções abaixo.
+
+No terminal faça:
+
+```bash
+python data_cleaning.py
+```
 
 
 ## Metodologia:
@@ -102,16 +132,16 @@ pip install -r requirements.txt
 
 ![Rashid](reports/figure/Rashid.png)
 
-  Essa medida como foi dito anteriormente mostra o quanto o personagem é selecionado em um certo país. Nessa lógica, 
+  Essa medida como foi dito anteriormente mostra o quanto o personagem é selecionado em um certo país. Nessa lógica,
   verifica-se no gráfico acima e posteriores relações interessantes. O gráfico acima mostra o personagem Rashid, e seus países
-  10 países mais selecionados, dados mostrados em porcentagem ou seja, de forma relativa e proporcional. A relação dita 
+  10 países mais selecionados, dados mostrados em porcentagem ou seja, de forma relativa e proporcional. A relação dita
   anteriormente é sobre o seu país de origem dentro do jogo (Arábia Saudita) e o país onde ele é mais selecionado no conjunto
   de dados em que nesse caso Arábia Saudita é o primeiro colocado mostrando evidências de que há a possibilidade dos jogadores sauditas
   tenham identificação com o personagem.
 
 ![Dhalsim](reports/figure/Dhalsim.png)
 
-  O caso de Dhalsim não é tão diferente do de Rashid, contudo é notório sua popularidade em Índia visto que no conjunto de 
+  O caso de Dhalsim não é tão diferente do de Rashid, contudo é notório sua popularidade em Índia visto que no conjunto de
   dados e por pesquisas na internet ele é um dos personagens menor popularidade do jogo. Nesse sentido, existe a hipótese
   de que não é sobre seu design e sim de como ele se comporta no jogo visto que, a gameplay de Dhalsim requer mais paciência
   e controle de espaço.
@@ -125,24 +155,24 @@ pip install -r requirements.txt
   aumentou também a força do seu país nos fighting games é uma possível explicação do porquê que as pessoas utilize seu personagem principal atual.
 
 #### Nota:
-  
-    Existem outros personagens que tiveram destaque em seus países de origem como Zangief mas não há nada a ser comentado a mais comparado a 
+
+    Existem outros personagens que tiveram destaque em seus países de origem como Zangief mas não há nada a ser comentado a mais comparado a
     Rashid e Dhalsim.
 
 
 ### Country diversity:
 
- Pensando sobre a análise anterior, sobre o país de pertencimento dos personagens fora do mundo do jogo, percebi um padrão: 
- alguns países com quantidade de partidas mais elevada não apareciam na análise anterior ou apareciam com pouca frequência. 
- Então, levantei a hipótese de que esses países são equilibrados em seleções de personagens, ou seja, não existia um personagem claramente dominante. 
- A precisão dessa análise pode ser comprometida por causa de alguns dados conhecidos como "unknown", nos quais não foi possível 
+ Pensando sobre a análise anterior, sobre o país de pertencimento dos personagens fora do mundo do jogo, percebi um padrão:
+ alguns países com quantidade de partidas mais elevada não apareciam na análise anterior ou apareciam com pouca frequência.
+ Então, levantei a hipótese de que esses países são equilibrados em seleções de personagens, ou seja, não existia um personagem claramente dominante.
+ A precisão dessa análise pode ser comprometida por causa de alguns dados conhecidos como "unknown", nos quais não foi possível
  a extração do local de origem da partida.
 
 ![Country diversity](reports/figure/Country_Variance.png)
 
-  O gráfico acima mostra os 10 paíse que menos tem variância entre a média de seleção de cada personagem. Percebe-se que, 
+  O gráfico acima mostra os 10 paíse que menos tem variância entre a média de seleção de cada personagem. Percebe-se que,
   Japão está no nono lugar o que indica uma evidência não corrobora em relação a hipotese levantada visto que, em análises inclusive
-  da própria capcom e da forma como a cultura dos fliperamas foi fundamentada no Japão esperava-se uma colocação maior devido a 
+  da própria capcom e da forma como a cultura dos fliperamas foi fundamentada no Japão esperava-se uma colocação maior devido a
   a sua grande quantidade de players podendo ter maior variedades de picks. Em relação aos outros países que estão sendo exibidos
   como Grécia aparecendo em primeiro pode haver duas possibilidade plausíveis a quantidade de players necessariamente não está
   relacionada a variedade de escolhas de cada personagem ou simplesmente quantidade de dados do conjunto não pode dar uma avalia-
@@ -158,8 +188,8 @@ no master em mr.
 ![Winrate](reports/figure/winrate_fig/winrate.png)
 
   Em primeira instância, nós temos a taxa de vitória de cada personagem de forma bruta desconsiderando qualquer intervalo
-  de habilidade ou recorte de elo. A partir disso, podemos verificar no gráfico que o personagem que lidera o ranking de 
-  taxa de vitória é Edmond Honda o que é bastante inesperado mas, há hipóteses para isso Honda não é um personagem muito 
+  de habilidade ou recorte de elo. A partir disso, podemos verificar no gráfico que o personagem que lidera o ranking de
+  taxa de vitória é Edmond Honda o que é bastante inesperado mas, há hipóteses para isso Honda não é um personagem muito
   selecionado fazendo com que os players do jogo não tenham muito contato com ele. Contudo, ainda é notório que as taxas
   de vitórias de todos personagens não são tão distantes não tem uma variação alta o que dá evidências para tomar certas
   conclusões.
@@ -177,7 +207,7 @@ no master em mr.
 Os gráficos apresentados são a winrate de cada recorte de elo sendo low master 1500 abaixo, high master entre 1500 e 1600,
 grand master entre 1600 e 1700 e por último ultimate master de 1800+. Nota-se que ao observar o gráfico e tomar como exemplo
 a personagem Mai Shiranui considerado por muitos a mais forte do jogo os gráficos mostram apesar de pouca variação de winrate
-mostra que a winrate da personagem aumenta conforme o nível do elo evolui indicando um possível evidência da influência do nível 
+mostra que a winrate da personagem aumenta conforme o nível do elo evolui indicando um possível evidência da influência do nível
 do jogador na personagem.
 
 
@@ -185,18 +215,18 @@ do jogador na personagem.
 
 O objetivo desse projeto foi observar se em um ambiente competitivo pode revelar tendências entre jogadores e jogodores.
 A partir de aproximadamente 8 milhões de partidas foi possível extrair tendências interessantes relacionado a popularidade
-dos personagens, diferenças geográficas e desempenho por faixa de mr. As análises mostraram evidências de que alguns personagens possuem maior identificação em seus países de origem, 
-como Rashid e Dhalsim, enquanto outros apresentaram comportamentos que podem estar relacionados à influência de jogadores profissionais, como no caso de Blanka. 
-Além disso, verificou-se que a maioria dos personagens possui taxas de vitória próximas de 50%, sugerindo um bom equilíbrio geral do jogo. Entretando, 
+dos personagens, diferenças geográficas e desempenho por faixa de mr. As análises mostraram evidências de que alguns personagens possuem maior identificação em seus países de origem,
+como Rashid e Dhalsim, enquanto outros apresentaram comportamentos que podem estar relacionados à influência de jogadores profissionais, como no caso de Blanka.
+Além disso, verificou-se que a maioria dos personagens possui taxas de vitória próximas de 50%, sugerindo um bom equilíbrio geral do jogo. Entretando,
 ao analisar a taxa de vitória por faixa de mr, observou-se que alguns personagens por mais que variações menores de taxa de vitória
-sejam baixas apresentam melhor desempenho em rankings superiores indicando que o potencial do personagem pode depender da 
+sejam baixas apresentam melhor desempenho em rankings superiores indicando que o potencial do personagem pode depender da
 capacidade do jogador. Apesar do resultados, esta análise possui limitações. O conjunto de dados apresenta apenas jogadores
 do rank master em período especifíco do jogo, alguns dados que foram extraídos relacionados a nacionalidade não foi possível
 atribuir a nacionalidade do jogador a partida por isso "Unknow", o que pode influenciar as métricas apresentadas.
 Adiante, seria interessante expandir a análise em diferentes temporadas, patchs ou investigar outros aspectos do jogo
 como a preferência de arquétipos do jogo ou até mesmo a influêcia do competitivo sobre a popularidade dos personagens.
 De forma geral, esse projeto demonstrou como técnicas de análise de dados podem ser utilizados para extrair informações
-relevates em ambiente competitivo, transformando um grande volume de partidas em evidências capazes de auxiliar tanto 
+relevates em ambiente competitivo, transformando um grande volume de partidas em evidências capazes de auxiliar tanto
 jogadores quanto estudos sobre o comportamento da comunidade.
 
 
@@ -207,17 +237,6 @@ jogadores quanto estudos sobre o comportamento da comunidade.
 
 
 
-  
-
-
-
-
-
-
-
-
-
-  
 
 
 
@@ -240,12 +259,6 @@ jogadores quanto estudos sobre o comportamento da comunidade.
 
 
 
-    
-    
-    
-    
-    
-    
 
 
 
@@ -253,14 +266,31 @@ jogadores quanto estudos sobre o comportamento da comunidade.
 
 
 
-    
 
 
 
 
 
- 
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,3 +1,4 @@
+
 WITH every_country_and_picks AS (
 
 SELECT p1_home, p1_char FROM matches

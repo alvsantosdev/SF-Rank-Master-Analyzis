@@ -9,6 +9,10 @@ conn = sqlite3.connect('../data/Processed/sf.db')
 
 df_matches.to_sql('matches', conn, if_exists="replace", index=False)
 
+print("Gravação concluída!")
+
+conn.close()
+
 
 
 
