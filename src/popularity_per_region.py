@@ -2,10 +2,16 @@
 import pandas as pd
 import sqlite3
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-conn = sqlite3.connect('../data/Processed/sf.db')
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / 'data' / 'Processed' / 'sf.db'
+SQL_PATH = BASE_DIR / 'sql' / 'character_popularity_per_country.sql'
+FIGURE_PATH = BASE_DIR / 'reports' / 'figure'
+conn = sqlite3.connect(DB_PATH)
 
-with open('../sql/character_popularity_per_country.sql') as f:
+
+with open(SQL_PATH) as f:
     query = f.read()
 
 df = pd.read_sql(query, conn)
@@ -15,6 +21,7 @@ df.rename(columns={'p1_home':'Country', 'p1_char':'Character'}, inplace=True)
 df['percentage_picks'] = (df['picks'] / df.groupby('Country')['picks'].transform('sum') * 100).round(2)
 
 for character in df['Character'].unique():
+
 
     char = df.loc[df['Character'] == character ]
 
@@ -79,7 +86,7 @@ for character in df['Character'].unique():
     plt.tight_layout()
 
     plt.savefig(
-        f'../reports/figure/{character}.png',
+        f'{FIGURE_PATH}/{character}.png',
         dpi=300,
         bbox_inches="tight"
     )

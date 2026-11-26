@@ -1,10 +1,16 @@
 import sqlite3
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-conn = sqlite3.connect('../data/Processed/sf.db')
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / 'data' / 'Processed' / 'sf.db'
+SQL_PATH = BASE_DIR / 'sql' / 'mr_wr.sql'
+FIGURE_PATH = BASE_DIR / 'reports' / 'figure'/ 'winrateUMaster.png'
 
-with open('../sql/mr_wr.sql') as f:
+conn = sqlite3.connect(DB_PATH)
+
+with open(SQL_PATH) as f:
     query = f.read()
 
 df = pd.read_sql(query, conn)
@@ -49,7 +55,7 @@ ax.grid(axis="x", alpha=0.3)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-plt.savefig('../reports/figure/winrate_fig/winrateUMaster.png')
+plt.savefig(FIGURE_PATH)
 
 
 

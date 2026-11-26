@@ -1,10 +1,16 @@
 import pandas as pd
 import sqlite3
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-conn = sqlite3.connect('../data/Processed/sf.db')
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / 'data' / 'Processed' / 'sf.db'
+SQL_PATH = BASE_DIR / 'sql' / 'character.sql'
+FIGURE_PATH = BASE_DIR / 'reports' / 'figure'/ 'popularityChar.png'
 
-with open('../sql/character.sql') as f:
+conn = sqlite3.connect(DB_PATH)
+
+with open(SQL_PATH) as f:
     query = f.read()
 
 df_char = pd.read_sql(query, conn)
@@ -67,12 +73,12 @@ ax.bar_label(
 plt.tight_layout()
 
 plt.savefig(
-    "../reports/figure/popularityChar.png",
+    FIGURE_PATH,
     dpi=300,
     bbox_inches="tight"
 )
 
-plt.show()
+
 
 
 

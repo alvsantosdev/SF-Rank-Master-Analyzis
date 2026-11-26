@@ -1,10 +1,16 @@
 import sqlite3
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-conn = sqlite3.connect('../data/Processed/sf.db')
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / 'data' / 'Processed' / 'sf.db'
+SQL_PATH = BASE_DIR / 'sql' / 'diversity_country.sql'
+FIGURE_PATH = BASE_DIR / 'reports' / 'figure'/ 'Country_Variance'
 
-with open('../sql/diversity_country.sql') as f:
+conn = sqlite3.connect(DB_PATH)
+
+with open(SQL_PATH) as f:
     query = f.read()
 
 df = pd.read_sql(query, conn)
@@ -46,7 +52,7 @@ ax.spines["right"].set_visible(False)
 
 plt.xlim(0, max(vari['variance'].head(10)) * 1.1)
 
-plt.savefig('../reports/figure/Country_Variance')
+plt.savefig(FIGURE_PATH)
 
 
 
