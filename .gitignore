@@ -17,5 +17,5 @@ Thumbs.db
 
 # heavy files
 
-data/raw/*.csv
-data/Processed/*.db
+data/raw/sf6_matches_04_27.csv
+data/Processed/sf.db
